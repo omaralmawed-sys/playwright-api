@@ -79,27 +79,22 @@ async function scrapeProfileHeader(page, profileUrl) {
 /* =========================================================
    4. DETAILS – EXTRAKTOREN (STABIL)
 ========================================================= */
-
 async function scrapeExperience(page) {
   return await page.evaluate(() => {
-    return [...document.querySelectorAll(".pvs-list__paged-list-item")]
+    return [...document.querySelectorAll("#experience ~ div li")]
+      .slice(0, 30)
       .map(item => {
         const title =
-          item.querySelector(".t-bold span[aria-hidden='true']")?.innerText.trim() || "";
-
-        const company =
-          item.querySelector("span.t-normal:not(.t-black--light) span[aria-hidden='true']")
+          item.querySelector("span[aria-hidden='true']")
             ?.innerText.trim() || "";
 
-        const description =
-          item.querySelector(".inline-show-more-text span[aria-hidden='true']")
-            ?.innerText.trim() || "";
-
-        return title ? { title, company, description } : null;
+        return title ? { title } : null;
       })
       .filter(Boolean);
   });
 }
+
+
 
 async function scrapeEducation(page) {
   return await page.evaluate(() => {
